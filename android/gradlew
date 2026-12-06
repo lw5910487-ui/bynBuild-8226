@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# Fallback wrapper for build hosts that provide Gradle globally.
+# Flutter/Android build runners commonly install Gradle or provision the wrapper.
+if command -v gradle >/dev/null 2>&1; then
+  exec gradle "$@"
+fi
+echo "Gradle is not installed on this host. Use a Flutter Android build runner that provisions Gradle 8.4." >&2
+exit 1
